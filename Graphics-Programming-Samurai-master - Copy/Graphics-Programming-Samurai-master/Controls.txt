@@ -1,0 +1,88 @@
+SAMURAI - CONTROLS
+==================
+
+GENERAL
+  Esc ................ Quit
+  H .................. Show / hide the on-screen HUD (selected joint, weapon, lighting, etc.)
+
+CAMERA
+  Right mouse drag ... Orbit the camera
+  Numpad 4 / 6 ....... Orbit left / right
+  Numpad 8 / 2 ....... Orbit up / down
+  I / Mouse wheel up . Zoom in   (closest distance 4.0)
+  O / Mouse wheel down Zoom out  (farthest distance 25.0)
+  C .................. Reset camera
+  P .................. Toggle projection: Perspective (glFrustum) / Orthographic (glOrtho)
+  W .................. Toggle wireframe
+  F .................. Toggle TRACE MODE (for tracing the model on paper):
+                         - T-pose (arms straight out, legs straight, fingers flat)
+                         - floor, skybox, weapon and effects removed
+                         - black wireframe on a white background
+                         - edges hidden behind the model (back side / inside) are not drawn;
+                           press W in trace mode to show or hide them
+                       Camera orbit / zoom / P (orthographic) and 2 (armor) still work.
+                       Press F again to return to normal.
+
+LIGHTING
+  L .................. Cycle lighting mode:
+                         On       - full studio lighting (key + fill + rim)
+                         Off      - every light switched off, only soft ambient left
+                         Full Off - total darkness (only glowing effects stay visible)
+                         Night    - dim blue moonlight on a dark night sky
+
+CHARACTER
+  1 .................. Toggle running
+  2 .................. Toggle armor
+  3 .................. Cycle weapon: None / Katana / Staff
+  4 .................. Cycle hand pose: Relaxed / Fist / Open
+  5 .................. Toggle joint showcase (demo that moves every joint group)
+  T .................. Cycle outfit texture: Default / Fire / Lightning / Earth / Ice
+
+PRESET ANIMATIONS
+  6 .................. Nod
+  7 .................. Head shake
+  8 .................. Cry
+  9 .................. Bow
+  0 .................. Wave (left hand)
+
+COMBAT
+  Left mouse (M1) .... Basic attack
+                         Katana  - overhead diagonal slash
+                         Staff   - horizontal sweep
+                         None    - punch
+  E .................. Staff cast: fires the selected projectile (equips the staff if needed)
+  Q .................. Cycle staff projectile: Fireball / Lightning Bolt / Earth Boulder / Ice Shard
+  U .................. ULTIMATE - "Shirayuki Issen" (about 5.6 seconds, plays as a cutscene)
+                         An ice iaido finisher: the world goes dark and snow falls, an ice
+                         scabbard forms, then a dash-draw stops time - the screen inverts,
+                         slashes and ice crystals hang frozen in the air - and the sheathe
+                         "click" shatters everything at once. Uses its own cinematic camera,
+                         always equips the katana for its duration, and ignores every other
+                         key except Esc until it finishes.
+
+MANUAL JOINT POSING
+  Up / Down arrow .... Select previous / next joint (all 47 joints, head first)
+  Page Up / Page Down  Jump to previous / next body group
+                         (Head+Spine, Right arm, Right hand, Left arm, Left hand, Right leg, Left leg)
+  Tab ................ Cycle rotation axis: Pitch (X) / Yaw (Y) / Roll (Z)
+  Left / Right arrow . Rotate the selected joint on the current axis (hold to keep turning)
+                         Yaw / Roll: Right arrow turns toward the character's right side
+                         Pitch: Right arrow tilts the head back, raises arms/legs forward,
+                                bends the elbow, straightens the knee
+  Backspace .......... Reset the selected joint
+  R .................. Reset every joint
+
+  The selected joint glows gold for a moment with a marker on its pivot.
+  Every joint has a maximum angle on each axis, so nothing can bend
+  past a natural limit (for example the head turns at most 70 degrees left/right,
+  tilts 40 degrees down and 35 degrees up).
+
+OUTFIT TEXTURE FILES
+  Put your images in the "textures" folder next to main.cpp (P4b\textures\):
+    P4b\textures\fire.png
+    P4b\textures\lightning.png
+    P4b\textures\earth.png
+    P4b\textures\ice.png
+  PNG, JPG, BMP and GIF all work (change the file names at the top of main.cpp,
+  OUTFIT_TEXTURE_FILES, if you use another name or format).
+  If a file is missing, a built-in pattern is used and the HUD shows "(built-in)".
